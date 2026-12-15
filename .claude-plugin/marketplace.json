@@ -1,0 +1,15 @@
+{
+  "name": "velnai",
+  "description": "Velnai for Claude: run your business from a conversation.",
+  "owner": {
+    "name": "Velnai",
+    "url": "https://velnai.com"
+  },
+  "plugins": [
+    {
+      "name": "velnai",
+      "source": "./plugins/velnai",
+      "description": "Check on your business, plan a week of social posts, follow up on leads, build automations and get a weekly report, using your Velnai account."
+    }
+  ]
+}
