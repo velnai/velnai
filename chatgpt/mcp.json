@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "velnai": {
+      "type": "streamable-http",
+      "url": "https://backend.velnai.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://dashboard.velnai.com/assistant/connect",
+            "tokenUrl": "https://backend.velnai.com/oauth/token",
+            "registrationUrl": "https://backend.velnai.com/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

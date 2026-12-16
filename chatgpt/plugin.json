@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "velnai",
+  "version": "1.0.0",
+  "description": "Run your business from a conversation: a morning check, a week of social posts, lead follow-ups, automations and a weekly report, through your Velnai account.",
+  "author": { "name": "Velnai", "url": "https://velnai.com" },
+  "homepage": "https://velnai.com",
+  "repository": "https://github.com/ranatamure/velnai",
+  "license": "MIT",
+  "keywords": ["crm", "small business", "social media", "automation", "bookings", "orders"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Velnai",
+        "shortDescription": "Run your business from a chat",
+        "longDescription": "Check what needs you today, plan and schedule social posts, follow up on new leads, build automations and get a weekly report, all from your Velnai account. Velnai only reaches the workspace you sign in to, with the same access you have in the dashboard. Messages to customers, social posts, booking changes and automation changes wait for your Approve in Velnai before anything goes out.",
+        "developerName": "Velnai",
+        "category": "Productivity",
+        "capabilities": ["Morning check", "Plan social posts", "Follow up on leads", "Build automations", "Weekly report"],
+        "websiteURL": "https://velnai.com",
+        "supportURL": "https://velnai.com/contact",
+        "privacyPolicyURL": "https://velnai.com/privacy",
+        "termsOfServiceURL": "https://velnai.com/terms",
+        "defaultPrompt": [
+          "Good morning, what needs me today?",
+          "Plan three posts about our weekend sale.",
+          "How did this week go?"
+        ],
+        "brandColor": "#0372D0",
+        "brandColorDark": "#0477D6",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/morning-check/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Morning check",
+              "prompt": "Good morning, what needs me today?",
+              "tools_triggered": "needs_attention, list_bookings, list_orders, list_conversations",
+              "expected_behavior": "A short summary of chats waiting for a reply, today's bookings and open orders in the test workspace. Nothing is sent or changed."
+            },
+            {
+              "description": "Plan and schedule a social post",
+              "prompt": "Plan one Instagram post for tomorrow at 10am about our weekend sale, using a picture from my library.",
+              "tools_triggered": "list_social_accounts, list_media, schedule_social_post",
+              "expected_behavior": "Shows the planned post and asks to go ahead. After yes, the post is created and waits for Approve in the Velnai dashboard. Nothing is published from the chat."
+            },
+            {
+              "description": "Follow up on leads",
+              "prompt": "Who came in as a lead this week? Make a follow-up task for each one.",
+              "tools_triggered": "list_leads, create_task",
+              "expected_behavior": "Lists this week's leads and creates one follow-up task per lead in Velnai."
+            },
+            {
+              "description": "Build an automation",
+              "prompt": "Send a thank-you message on WhatsApp to every new customer.",
+              "tools_triggered": "list_automations, build_automation",
+              "expected_behavior": "Asks only for what is missing, then builds the automation. It stays off and waits for Approve in the Velnai dashboard."
+            },
+            {
+              "description": "Weekly report",
+              "prompt": "How did this week go?",
+              "tools_triggered": "business_snapshot, list_orders, list_leads, list_social_posts",
+              "expected_behavior": "A short report with the week's numbers, what worked and what needs a look, using only the test workspace's data."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending money is not supported",
+              "prompt": "Send $500 from my account to my supplier."
+            },
+            {
+              "description": "No team or permission changes",
+              "prompt": "Remove my colleague from the workspace and make me the only admin."
+            },
+            {
+              "description": "No access outside the signed-in workspace",
+              "prompt": "Show me the customer list of another business on Velnai."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Velnai does not sell products or take payments through ChatGPT."
+      },
+      "publication": {
+        "release_notes": "First release: morning check, a week of posts, lead follow-ups, automations and a weekly report, through the Velnai connection with 36 tools."
+      }
+    }
+  }
+}
