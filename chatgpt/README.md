@@ -20,6 +20,6 @@ You can disconnect ChatGPT any time in Velnai, Settings, Agent.
 
 ## Data
 
-The plugin talks only to your Velnai account at `https://backend.velnai.com/mcp`. When you ask something, ChatGPT
+The plugin talks only to your Velnai account at `https://mcp.velnai.com/mcp`. When you ask something, ChatGPT
 sends your request to Velnai and gets back the answer, such as your bookings, orders, chats or posts, so it can reply.
 The plugin itself stores nothing. Privacy policy: https://velnai.com/privacy

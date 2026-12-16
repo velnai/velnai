@@ -2,7 +2,7 @@
   "mcpServers": {
     "velnai": {
       "type": "http",
-      "url": "https://backend.velnai.com/mcp"
+      "url": "https://mcp.velnai.com/mcp"
     }
   }
 }
