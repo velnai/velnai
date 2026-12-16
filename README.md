@@ -8,7 +8,7 @@ weekly report. The plugin itself is in [`plugins/velnai`](plugins/velnai).
 In Claude on the web or the desktop app, open **Customize**, then **Plugins**, then **Add > Add marketplace**, and enter:
 
 ```
-ranatamure/velnai-claude-plugin
+ranatamure/velnai
 ```
 
 Add the **Velnai** plugin, open it, connect **Velnai** under Connectors, sign in and press **Allow**.
@@ -16,7 +16,7 @@ Add the **Velnai** plugin, open it, connect **Velnai** under Connectors, sign in
 In Claude Code:
 
 ```
-/plugin marketplace add ranatamure/velnai-claude-plugin
+/plugin marketplace add ranatamure/velnai
 /plugin install velnai@velnai
 ```
 
