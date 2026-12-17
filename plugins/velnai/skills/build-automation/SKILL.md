@@ -13,7 +13,7 @@ Talk it through first, then build. Nothing goes live without the owner's Approve
    - **What** it does: the message, the wait between steps, the channel (WhatsApp, SMS, email).
    - **Who** it reaches.
    Ask only for what is missing, one short question at a time.
-3. Call `build_automation` with `request` holding every detail the owner gave, in their own words. Pass `automationId` to change an existing one. To start from a ready-made design, pass `templateId`: `review-request`, `ai-calling`, `whatsapp-order`, `shop-welcome`, `shop-win-back`, `social-daily` or `blog-post`.
+3. Call `build_automation` with `request` holding every detail the owner gave, in their own words. Pass `automationId` to change an existing one. To start from a ready-made design, pass `templateId`: `review-request`, `whatsapp-order`, `shop-welcome`, `shop-win-back`, `social-daily` or `blog-post`.
 4. It comes back waiting for approval. Tell the owner the plan is ready for their Approve in Velnai, in one or two sentences describing what it will do.
 5. If they want it switched on or off, call `switch_automation`. That also waits for their Approve in Velnai.
 
